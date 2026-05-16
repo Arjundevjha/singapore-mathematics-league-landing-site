@@ -1,0 +1,96 @@
+@import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=Outfit:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;700&display=swap');
+@import "tailwindcss";
+
+@theme {
+  --font-sans: "Outfit", "Inter", ui-sans-serif, system-ui, sans-serif;
+  --font-mono: "JetBrains Mono", ui-monospace, SFMono-Regular, monospace;
+
+  --color-smal-primary: #e11d48;
+  --color-smal-primary-dark: #9f1239;
+  --color-smal-secondary: #3b82f6;
+  --color-smal-dark: #0f172a;
+  --color-smal-surface: #1e293b;
+  --color-smal-border: rgba(255, 255, 255, 0.08);
+  --color-smal-grid: rgba(255, 255, 255, 0.02);
+}
+
+@layer base {
+  html {
+    scroll-behavior: smooth;
+    background-color: #0f172a;
+  }
+  
+  body {
+    @apply antialiased text-slate-300;
+    font-family: var(--font-sans);
+  }
+}
+
+.math-grid {
+  background-image: 
+    linear-gradient(var(--color-smal-grid) 1px, transparent 1px),
+    linear-gradient(90deg, var(--color-smal-grid) 1px, transparent 1px);
+  background-size: 50px 50px;
+}
+
+.math-overlay {
+  background-image: url("data:image/svg+xml,%3Csvg width='100' height='100' viewBox='0 0 100 100' xmlns='http://www.w3.org/2000/svg'%3E%3Ctext x='10' y='30' font-family='serif' font-style='italic' font-size='14' fill='rgba(255,255,255,0.04)'%3E∑%3C/text%3E%3Ctext x='50' y='70' font-family='serif' font-style='italic' font-size='14' fill='rgba(255,255,255,0.04)'%3E∫%3C/text%3E%3Ctext x='80' y='20' font-family='serif' font-style='italic' font-size='14' fill='rgba(255,255,255,0.04)'%3Eπ%3C/text%3E%3Ctext x='20' y='80' font-family='serif' font-style='italic' font-size='14' fill='rgba(255,255,255,0.04)'%3E∆%3C/text%3E%3Ctext x='60' y='40' font-family='serif' font-style='italic' font-size='14' fill='rgba(255,255,255,0.04)'%3E∞%3C/text%3E%3Ctext x='40' y='10' font-family='serif' font-style='italic' font-size='14' fill='rgba(255,255,255,0.04)'%3E√%3C/text%3E%3C/svg%3E");
+}
+
+.hero-gradient {
+  background: radial-gradient(circle at 50% 50%, #1e293b 0%, #0f172a 100%);
+}
+
+.glow-primary {
+  box-shadow: 0 0 40px rgba(225, 29, 72, 0.1);
+}
+
+.mono-label {
+  @apply font-mono text-[11px] uppercase tracking-[0.25em] text-slate-500 font-bold;
+}
+
+.glass-panel {
+  @apply bg-white/[0.02] backdrop-blur-md border border-white/[0.05];
+}
+
+.math-card {
+  @apply transition-all duration-300 hover:bg-white/[0.04] hover:border-white/[0.1] hover:scale-[1.02];
+}
+
+.technical-border {
+  position: relative;
+}
+
+.technical-corner {
+  position: absolute;
+  width: 12px;
+  height: 12px;
+  border-color: var(--color-smal-red);
+  opacity: 0.8;
+}
+
+.corner-tl { top: -2px; left: -2px; border-top: 2px solid; border-left: 2px solid; }
+.corner-tr { top: -2px; right: -2px; border-top: 2px solid; border-right: 2px solid; }
+.corner-bl { bottom: -2px; left: -2px; border-bottom: 2px solid; border-left: 2px solid; }
+.corner-br { bottom: -2px; right: -2px; border-bottom: 2px solid; border-right: 2px solid; }
+
+.scanline {
+  width: 100%;
+  height: 2px;
+  z-index: 5;
+  background: rgba(255, 255, 255, 0.05);
+  position: absolute;
+  top: 0;
+  animation: scanline 4s linear infinite;
+}
+
+@keyframes scanline {
+  0% { transform: translateY(0); opacity: 0; }
+  10% { opacity: 0.5; }
+  90% { opacity: 0.5; }
+  100% { transform: translateY(100vh); opacity: 0; }
+}
+
+.blueprint-text {
+  @apply font-mono uppercase tracking-tighter opacity-10 select-none pointer-events-none;
+}
