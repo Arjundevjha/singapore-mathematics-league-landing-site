@@ -4,6 +4,8 @@
 
 # Run and deploy your AI Studio app
 
+[![License: MITNC-1.1](https://img.shields.io/badge/License-MITNC--1.1-red.svg)](https://github.com/the-shop/mitnc/blob/v1.1/LICENSE)
+
 This contains everything you need to run your app locally.
 
 View your app in AI Studio: https://ai.studio/apps/5f5f1ea8-9ef5-4491-b04e-173f8176533b
